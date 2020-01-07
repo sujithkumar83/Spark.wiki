@@ -9,6 +9,7 @@ To run an application on the Spark cluster, simply pass the spark://IP:PORT URL 
 
 `val conf = new SparkConf().setAppName(appName).setMaster(master)`
 `                                                                `
+
 `new SparkContext(conf)                                          `
 
 ## Launching Spark Applications
@@ -50,5 +51,6 @@ We’ve seen how to create RDDs from each other with transformations, but at som
 
 ` println(“Input had “ + badLinesRDD.count() + ” concerning lines”)      `
 `                                                                        `
+
 ` println(“Here are 10 examples:”) badLinesRDD.take(10).foreach(println) `
 
