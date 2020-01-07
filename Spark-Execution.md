@@ -39,6 +39,7 @@ Transformations are operations on RDDs that return a new RDD. As discussed in �
 
 `val inputRDD = sc.textFile(“log.txt”)                           `
 `                                                                `
+
 `val errorsRDD = inputRDD.filter(line => line.contains(“error”)) `
 
 ### Actions 
