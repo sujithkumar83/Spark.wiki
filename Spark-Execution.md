@@ -6,8 +6,10 @@ Driver programs access Spark through a SparkContext object, which represents a c
 
 ## Connecting an Application to the Cluster
 To run an application on the Spark cluster, simply pass the spark://IP:PORT URL of the master as to the SparkContext constructor.
+
 `val conf = new SparkConf().setAppName(appName).setMaster(master)`
-`new SparkContext(conf)'
+`                                                                `
+`new SparkContext(conf)                                          `
 
 ## Launching Spark Applications
 The spark-submit script provides the most straightforward way to submit a compiled Spark application to the cluster. For standalone clusters, Spark currently supports two deploy modes. 
@@ -35,9 +37,9 @@ Transformations are operations on RDDs that return a new RDD. As discussed in �
 
 *Example : filter() transformation in Scala*
 
-`val inputRDD = sc.textFile(“log.txt”)                          `
-
-`val errorsRDD = inputRDD.filter(line => line.contains(“error”))`
+`val inputRDD = sc.textFile(“log.txt”)                           `
+`                                                                `
+`val errorsRDD = inputRDD.filter(line => line.contains(“error”)) `
 
 ### Actions 
 
@@ -46,6 +48,6 @@ We’ve seen how to create RDDs from each other with transformations, but at som
 *Example 3-16. Scala error count using actions*
 
 ` println(“Input had “ + badLinesRDD.count() + ” concerning lines”)      `
-
+`                                                                        `
 ` println(“Here are 10 examples:”) badLinesRDD.take(10).foreach(println) `
 
