@@ -6,7 +6,7 @@ The two most common transformations  are map() and filter().
 * The map() transformation takes in a function and applies it to each element in the RDD with the result of the function being the new value of each element in the resulting RDD. 
 * The filter() transformation takes in a function and returns an RDD that only has elements that pass the filter() function.
 
-mapfilterimag
+![Fig 3.1](https://github.com/sujithkumar83/Spark/blob/master/img/mapfilters.png)
 
 We can use map() to do any number of things, from fetching the website associated with each URL in our collection to just squaring the numbers. It is useful to note that map()’s return type does not have to be the same as its input type, so if we had an RDD String and our map() function were to parse the strings and return a Double, our input RDD type would be RDD[String] and the resulting RDD type would be RDD[Double]. 
 
@@ -26,7 +26,7 @@ Sometimes we want to produce multiple output elements for each input element. Th
 
 You can think of flatMap() as “flattening” the iterators returned to it, so that instead of ending up with an RDD of lists we have an RDD of the elements in those lists.
 
-{flatmap imag}
+![Fig 3.2](https://github.com/sujithkumar83/Spark/blob/master/img/mapflatmap.png)
 
 # Pseudo set operations
 RDDs support many of the operations of mathematical sets, such as union and intersection, even when the RDDs themselves are not properly sets. 
@@ -37,7 +37,10 @@ RDDs support many of the operations of mathematical sets, such as union and inte
 * The subtract(other) function takes in another RDD and returns an RDD that has only values present in the first RDD and not the second RDD. Like intersection(), it performs a shuffle. 
 * The cartesian(other) transformation returns all possible pairs of (a, b) where a is in the source RDD and b is in the other RDD. Be warned, however, that the Cartesian product is very expensive for large RDDs.
 
-#RDD Actions
+![Fig 3.3](https://github.com/sujithkumar83/Spark/blob/master/img/RDDtrans.png)
+
+
+# RDD Actions
 
 The most common action on basic RDDs you will likely use is reduce(), which takes a function that operates on two elements of the type in your RDD and returns a new element of the same type.
 
@@ -69,5 +72,8 @@ Some actions on RDDs return some or all of the data to our driver program in the
 * take(n) returns n elements from the RDD and attempts to minimize the number of partitions it accesses, so it may represent a biased collection. It’s important to note that these operations do not return the elements in the order you might expect. These operations are useful for unit tests and quick debugging, but may introduce bottlenecks when you’re dealing with large amounts of data. 
 * If there is an ordering defined on our data, we can also extract the top elements from an RDD using top(). top() will use the default ordering on the data, but we can supply our own comparison function to extract the top elements. 
 * Sometimes we need a sample of our data in our driver program. The takeSample(withReplacement, num, seed) function allows us to take a sample of our data either with or without replacement. 
+
+![Fig 3.4](https://github.com/sujithkumar83/Spark/blob/master/img/actions.png)
+
 
 
