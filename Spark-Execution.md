@@ -35,7 +35,8 @@ Transformations are operations on RDDs that return a new RDD. As discussed in �
 
 *Example : filter() transformation in Scala*
 
-`val inputRDD = sc.textFile(“log.txt”) `
+`val inputRDD = sc.textFile(“log.txt”)                          `
+
 `val errorsRDD = inputRDD.filter(line => line.contains(“error”))`
 
 ### Actions 
@@ -44,6 +45,7 @@ We’ve seen how to create RDDs from each other with transformations, but at som
 
 *Example 3-16. Scala error count using actions*
 
-` println(“Input had “ + badLinesRDD.count() + ” concerning lines”)`
+` println(“Input had “ + badLinesRDD.count() + ” concerning lines”)      `
+
 ` println(“Here are 10 examples:”) badLinesRDD.take(10).foreach(println) `
 
