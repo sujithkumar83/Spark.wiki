@@ -34,6 +34,7 @@ RDDs support two types of operations: transformations and actions. Transformatio
 Transformations are operations on RDDs that return a new RDD. As discussed in “Lazy Evaluation”, transformed RDDs are computed lazily, only when you use them in an action. Many transformations are element-wise; that is, they work on one element at a time; but this is not true for all transformations
 
 *Example : filter() transformation in Scala*
+
 `val inputRDD = sc.textFile(“log.txt”) `
 `val errorsRDD = inputRDD.filter(line => line.contains(“error”))`
 
@@ -42,6 +43,7 @@ Transformations are operations on RDDs that return a new RDD. As discussed in �
 We’ve seen how to create RDDs from each other with transformations, but at some point, we’ll want to actually do something with our dataset. Actions are the second type of RDD operation. They are the operations that return a final value to the driver program or write data to an external storage system. Actions force the evaluation of the transformations required for the RDD they were called on, since they need to actually produce output.
 
 *Example 3-16. Scala error count using actions*
+
 ` println(“Input had “ + badLinesRDD.count() + ” concerning lines”)`
 ` println(“Here are 10 examples:”) badLinesRDD.take(10).foreach(println) `
 
