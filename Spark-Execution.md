@@ -4,6 +4,8 @@ At a high level, every Spark application consists of a driver program that launc
 
 Driver programs access Spark through a SparkContext object, which represents a connection to a computing cluster. In the shell, a SparkContext is automatically created for you as the variable called sc. 
 
+![Fig 2.1](https://github.com/sujithkumar83/Spark/blob/master/img/Sparkexec.png)
+
 ## Connecting an Application to the Cluster
 To run an application on the Spark cluster, simply pass the spark://IP:PORT URL of the master as to the SparkContext constructor.
 
