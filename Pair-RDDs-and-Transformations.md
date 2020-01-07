@@ -8,7 +8,7 @@ Spark provides special operations on RDDs containing key/value pairs. These RDDs
 
 ## Transformations on Pair RDDs
 
-img
+![Fig 5.1](https://github.com/sujithkumar83/Spark/blob/master/img/pairrddtrans.png)
 
 # Aggregations 
 
